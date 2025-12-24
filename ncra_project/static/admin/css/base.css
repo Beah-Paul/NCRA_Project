@@ -1,0 +1,51 @@
+/* Custom NCRA Admin Theme */
+:root {
+    --primary: #198754;    /* NCRA Green */
+    --secondary: #1e73be;  /* NCRA Blue */
+}
+
+#header {
+    background: var(--primary) !important;
+    border-bottom: 4px solid var(--secondary);
+}
+
+.module h2, .panel h2 {
+    background: var(--secondary) !important;
+}
+
+div.breadcrumbs {
+    background: #f8f9fa !important;
+    color: #333 !important;
+}
+
+.button, input[type=submit] {
+    background: var(--primary) !important;
+    border-radius: 8px !important;
+    padding: 10px 20px !important;
+}
+
+.btn-dashboard {
+    display: inline-flex;
+    align-items: center;
+    background: #f8f9fa;
+    color: #198754;
+    border: 2px solid #198754;
+    padding: 10px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.btn-dashboard:hover {
+    background: #198754;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(25, 135, 84, 0.2);
+}
+
+.btn-dashboard i {
+    font-size: 1.1rem;
+}

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}NCRA | Identity Verification Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        
+        <div class="card glass-card p-4 p-md-5 shadow-sm border-0">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold mb-2">Identity Verification</h2>
+                <p class="text-muted">Enter the 11-digit National Identification Number (NIN) below.</p>
+            </div>
+
+            <form method="GET" class="input-group mb-3">
+                <input type="text" name="nin_search" class="form-control form-control-lg border-2" 
+                       placeholder="e.g. 10293847561" 
+                       style="border-radius: 50px 0 0 50px; padding-left: 25px;"
+                       required autofocus>
+                <button class="btn btn-ncra px-4" type="submit" style="border-radius: 0 50px 50px 0;">
+                    <i class="fa-solid fa-magnifying-glass me-2"></i>Verify
+                </button>
+            </form>
+
+            {% if error %}
+            <div class="alert alert-danger border-0 rounded-4 d-flex align-items-center mt-3" role="alert">
+                <i class="fa-solid fa-circle-exclamation me-3 fs-4"></i>
+                <div>{{ error }}</div>
+            </div>
+            {% endif %}
+        </div>
+
+        {% if result %}
+        <div class="mt-5 animate__animated animate__fadeInUp">
+            <div class="card border-0 shadow-lg overflow-hidden" style="border-radius: 20px; border-left: 8px solid #198754 !important;">
+                <div class="bg-light p-3 d-flex justify-content-between align-items-center border-bottom">
+                    <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill fw-bold">
+                        <i class="fa-solid fa-circle-check me-1"></i> VERIFIED CITIZEN
+                    </span>
+                    <span class="text-muted small">System ID: #NCRA-{{ result.id }}</span>
+                </div>
+                
+                <div class="card-body p-4 p-md-5 bg-white">
+                    <div class="row align-items-center">
+                        <div class="col-md-4 text-center mb-4 mb-md-0">
+                            {% if result.photo %}
+                                <img src="{{ result.photo.url }}" class="img-fluid rounded shadow-sm border" 
+                                     style="width: 150px; height: 150px; object-fit: cover; border: 4px solid #f8f9fa !important;">
+                            {% else %}
+                                <div class="bg-light rounded d-flex align-items-center justify-content-center border" 
+                                     style="width: 150px; height: 150px; margin: 0 auto;">
+                                    <i class="fa-solid fa-user-tie fs-1 text-muted"></i>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-8">
+                            <div class="mb-3 text-center text-md-start">
+                                <label class="text-uppercase small fw-bold text-secondary tracking-wider">Legal Full Name</label>
+                                <h2 class="fw-bold text-dark mb-0">{{ result.first_name }} {{ result.last_name }}</h2>
+                            </div>
+                            
+                            <div class="row text-center text-md-start">
+                                <div class="col-6">
+                                    <label class="text-uppercase small fw-bold text-secondary tracking-wider">Identity Number</label>
+                                    <p class="h4 text-success fw-bold font-monospace">{{ result.nin }}</p>
+                                </div>
+                                <div class="col-6">
+                                    <label class="text-uppercase small fw-bold text-secondary tracking-wider">Date of Birth</label>
+                                    <p class="h5 fw-semibold text-dark">{{ result.dob|date:"d M Y" }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-white py-3 text-center border-top">
+                    <p class="mb-0 text-muted small">
+                        <i class="fa-solid fa- fingerprint me-2"></i> 
+                        Biometric data confirmed. This query has been logged for audit by <strong>{{ request.user.username }}</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

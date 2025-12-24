@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}403 - Unauthorized{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <div class="card glass-card p-5 border-start border-danger border-5">
+            <i class="fas fa-user-shield text-danger display-1 mb-4"></i>
+            <h1 class="fw-bold text-dark">LEGAL AUTHORIZATION REQUIRED</h1>
+            <p class="lead text-muted">Your account (<strong>{{ user.username }}</strong>) is not authorized to query the National Identity Database.</p>
+            <div class="alert alert-warning d-inline-block px-4">
+                <i class="fas fa-exclamation-triangle me-2"></i> Unauthorized access attempts are logged for security purposes.
+            </div>
+            <div class="mt-4">
+                <a href="/" class="btn btn-outline-secondary rounded-pill px-4">Return Home</a>
+                <a href="/admin/logout/" class="btn btn-ncra px-4">Switch Account</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

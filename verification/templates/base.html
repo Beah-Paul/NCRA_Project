@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NCRA Portal{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --ncra-green: #198754;
+            --ncra-blue: #1e73be;
+        }
+
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--ncra-blue), var(--ncra-green));
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-ncra {
+            background: var(--ncra-green);
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-ncra:hover {
+            background: var(--ncra-blue);
+            color: white;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-dark mb-5">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/"><i class="fas fa-id-card me-2"></i> NCRA VERIFICATION SYSTEM</a>
+            {% if user.is_authenticated %}
+            <div class="text-white small">
+                <i class="fas fa-user-circle me-1"></i> {{ user.username }} |
+                <a href="/admin/logout/" class="text-white-50 text-decoration-none ms-2">Logout</a>
+            </div>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <footer class="text-center mt-5 py-4 text-muted border-top">
+        <small>&copy; 2025 National Civil Registration Authority | Secure Gateway</small>
+    </footer>
+</body>
+
+</html>
